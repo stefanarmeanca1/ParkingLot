@@ -7,6 +7,7 @@ import org.parkinglot.parkinglot.common.CarDTO;
 import org.parkinglot.parkinglot.ejb.CarsBean;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 @WebServlet(name = "Cars", value = "/Cars")
@@ -30,6 +31,18 @@ public class Cars extends HttpServlet
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
             ServletException, IOException
     {
+        String[] carIDsAsString = request.getParameterValues("car_ids");
 
+        if(carIDsAsString != null)
+        {
+            List<Long> carIDs = new ArrayList<>();
+
+            for(String carIDAsString : carIDsAsString)
+                carIDs.add(Long.parseLong(carIDAsString));
+
+            carsBean.deleteCarsByIDs(carIDs);
+        }
+
+        response.sendRedirect(request.getContextPath() + "/Cars");
     }
 }

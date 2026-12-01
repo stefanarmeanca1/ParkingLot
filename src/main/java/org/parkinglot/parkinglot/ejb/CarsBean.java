@@ -8,6 +8,8 @@ import jakarta.persistence.TypedQuery;
 import org.example.parkingLot.entities.Car;
 import org.example.parkingLot.entities.User;
 import org.parkinglot.parkinglot.common.CarDTO;
+
+import java.util.Collection;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.logging.Logger;
@@ -108,6 +110,24 @@ public class CarsBean
         User user = entitiyManager.find(User.class, userId);
         user.getCars().add(car);
         car.setOwner(user);
+    }
+
+    /*
+    The delete written this way relies on the information
+    that the relationship between the Car and the User
+    is kept by the Car. If we no longer have this constraint,
+    we need to also find the User and remove the Car from the
+    user's list of Cars.
+    */
+    public void deleteCarsByIDs(Collection<Long> carIDs)
+    {
+        LOG.info("deleteCarsByIDs");
+
+        for(Long carID : carIDs)
+        {
+            Car car = entitiyManager.find(Car.class, carID);
+            entitiyManager.remove(car);
+        }
     }
 }
 
