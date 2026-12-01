@@ -10,7 +10,7 @@
         Add Car
     </a>
 
-    <div class="container text- center">
+    <div class="container text-center">
        <c:forEach var="car" items="${cars}">
            <div class="row">
 
@@ -27,8 +27,8 @@
                </div>
 
                <div class="col">
-                   <a class="btn btn-secondary" href="
-                    ${pageContext.request.contextPath}/EditCar?id=${car.id}">
+                   <a class="btn btn-secondary"
+                      href="${pageContext.request.contextPath}/EditCar?id=${car.id}">
                        Edit Car
                    </a>
                </div>
