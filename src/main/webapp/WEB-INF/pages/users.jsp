@@ -7,6 +7,13 @@
         Users
     </h1>
 
+    <form method="POST" action="${pageContext.request.contextPath}/Users">
+        <a href="${pageContext.request.contextPath}/AddUser"
+           class="btn btn-primary btn-lg">
+            Add User
+        </a>
+    </form>
+
     <div class="container text- center">
         <u:forEach var="user" items="${users}">
             <div class="row">

@@ -7,7 +7,8 @@ import java.util.List;
 
 @Entity
 @Table(name = "cars")
-public class Car {
+public class Car
+{
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;

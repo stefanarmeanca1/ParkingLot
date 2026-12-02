@@ -11,9 +11,9 @@ import org.parkinglot.parkinglot.ejb.UserBean;
 import java.io.IOException;
 import java.util.List;
 
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"WRITE_CARS"}))
 @WebServlet(name = "AddCar", value = "/AddCar")
-public class AddCar extends HttpServlet
-{
+public class AddCar extends HttpServlet {
     @Inject
     UserBean usersBean;
 
@@ -22,18 +22,16 @@ public class AddCar extends HttpServlet
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws
-            ServletException, IOException
-    {
+            ServletException, IOException {
         List<UserDTO> users = usersBean.findAllUsers();
         request.setAttribute("users", users);
 
-        request.getRequestDispatcher("/WEB-INF/pages/addCar.jsp").forward(request,response);
+        request.getRequestDispatcher("/WEB-INF/pages/addCar.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
-            ServletException, IOException
-    {
+            ServletException, IOException {
         String licensePlate = request.getParameter("license_plate");
         String parkingSpot = request.getParameter("parking_spot");
         Long userId = Long.parseLong(request.getParameter("owner_id"));
