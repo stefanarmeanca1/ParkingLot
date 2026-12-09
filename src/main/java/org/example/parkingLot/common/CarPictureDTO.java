@@ -1,4 +1,4 @@
-package org.parkinglot.parkinglot.common;
+package org.example.parkingLot.common;
 
 public class CarPictureDTO
 {

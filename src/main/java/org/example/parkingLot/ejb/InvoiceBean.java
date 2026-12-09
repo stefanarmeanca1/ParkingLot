@@ -1,4 +1,4 @@
-package org.parkinglot.parkinglot.ejb;
+package org.example.parkingLot.ejb;
 
 import jakarta.ejb.Stateful;
 import jakarta.enterprise.context.SessionScoped;

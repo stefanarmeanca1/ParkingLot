@@ -1,11 +1,11 @@
-package org.parkinglot.parkinglot.servlets;
+package org.example.parkingLot.servlets.cars;
 
 import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import org.parkinglot.parkinglot.common.CarDTO;
-import org.parkinglot.parkinglot.ejb.CarsBean;
+import org.example.parkingLot.common.CarDTO;
+import org.example.parkingLot.ejb.CarsBean;
 
 import java.io.IOException;
 
@@ -24,7 +24,7 @@ public class AddCarPicture extends HttpServlet
         CarDTO car = carsBean.findByID(carID);
 
         request.setAttribute("car",car);
-        request.getRequestDispatcher("/WEB-INF/pages/addCarPicture.jsp")
+        request.getRequestDispatcher("/WEB-INF/pages/cars/addCarPicture.jsp")
                 .forward(request, response);
     }
 

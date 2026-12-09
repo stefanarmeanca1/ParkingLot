@@ -1,19 +1,21 @@
-package org.parkinglot.parkinglot.servlets;
+package org.example.parkingLot.servlets.cars;
 
 import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import org.parkinglot.parkinglot.common.UserDTO;
-import org.parkinglot.parkinglot.ejb.CarsBean;
-import org.parkinglot.parkinglot.ejb.UsersBean;
+import org.example.parkingLot.common.CarDTO;
+import org.example.parkingLot.common.UserDTO;
+import org.example.parkingLot.ejb.CarsBean;
+import org.example.parkingLot.ejb.UsersBean;
 
 import java.io.IOException;
 import java.util.List;
 
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"WRITE_CARS"}))
-@WebServlet(name = "AddCar", value = "/AddCar")
-public class AddCar extends HttpServlet {
+@WebServlet(name = "EditCar", value = "/EditCar")
+public class EditCar extends HttpServlet
+{
     @Inject
     UsersBean usersBean;
 
@@ -22,22 +24,28 @@ public class AddCar extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws
-            ServletException, IOException {
-        List<UserDTO> users = usersBean.findAllUsers();
-        request.setAttribute("users", users);
+            ServletException, IOException
+    {
+        Long carId = Long.parseLong(request.getParameter("id"));
+        CarDTO car = carsBean.findByID(carId);
 
-        request.getRequestDispatcher("/WEB-INF/pages/addCar.jsp").forward(request, response);
+        List<UserDTO> users = usersBean.findAllUsers();
+
+        request.setAttribute("car",car);
+        request.setAttribute("users", users);
+        request.getRequestDispatcher("/WEB-INF/pages/cars/editCar.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
-            ServletException, IOException {
+            ServletException, IOException
+    {
         String licensePlate = request.getParameter("license_plate");
         String parkingSpot = request.getParameter("parking_spot");
         Long userId = Long.parseLong(request.getParameter("owner_id"));
+        Long carId = Long.parseLong(request.getParameter("car_id"));
 
-        carsBean.createCar(licensePlate, parkingSpot, userId);
-
+        carsBean.updateCar(carId, licensePlate, parkingSpot, userId);
         response.sendRedirect(request.getContextPath() + "/Cars");
     }
 }

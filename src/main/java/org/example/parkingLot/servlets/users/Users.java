@@ -1,18 +1,17 @@
-package org.parkinglot.parkinglot.servlets;
+package org.example.parkingLot.servlets.users;
 
 import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import org.parkinglot.parkinglot.common.UserDTO;
-import org.parkinglot.parkinglot.ejb.InvoiceBean;
-import org.parkinglot.parkinglot.ejb.UsersBean;
+import org.example.parkingLot.common.UserDTO;
+import org.example.parkingLot.ejb.InvoiceBean;
+import org.example.parkingLot.ejb.UsersBean;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
 
 @DeclareRoles({"READ_USERS", "WRITE_USERS"})
@@ -42,7 +41,7 @@ public class Users extends HttpServlet
             request.setAttribute("invoices", usernames);
         }
 
-        request.getRequestDispatcher("/WEB-INF/pages/users.jsp").forward(request,response);
+        request.getRequestDispatcher("/WEB-INF/pages/users/users.jsp").forward(request,response);
     }
 
     @Override

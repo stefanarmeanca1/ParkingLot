@@ -1,4 +1,4 @@
-package org.parkinglot.parkinglot.ejb;
+package org.example.parkingLot.ejb;
 
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
@@ -8,8 +8,8 @@ import jakarta.persistence.TypedQuery;
 import org.example.parkingLot.entities.Car;
 import org.example.parkingLot.entities.CarPicture;
 import org.example.parkingLot.entities.User;
-import org.parkinglot.parkinglot.common.CarDTO;
-import org.parkinglot.parkinglot.common.CarPictureDTO;
+import org.example.parkingLot.common.CarDTO;
+import org.example.parkingLot.common.CarPictureDTO;
 
 import java.util.Collection;
 import java.util.List;

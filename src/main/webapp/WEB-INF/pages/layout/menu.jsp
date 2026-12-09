@@ -2,7 +2,7 @@
 <header data-bs-theme="dark">
   <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
     <div class="container-fluid">
-      <a class="navbar-brand" href="${pageContext.request.contextPath}">Parking Lot</a>
+      <a class="navbar-brand" href="${pageContext.request.contextPath}/">Parking Lot</a>
 
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
         data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
@@ -15,9 +15,11 @@
 
           <li class="nav-item">
             <a class="nav-link
-            ${pageContext.request.requestURI.substring(pageContext.request.requestURI.lastIndexOf("/")) eq '/about.jsp' ? ' active' : ''}"
-             aria-current="page"
-             href="${pageContext.request.contextPath}/about.jsp">About</a>
+            ${pageContext.request.requestURI.substring(pageContext.request.requestURI.lastIndexOf("/")) eq '/About' ? ' active' : ''}"
+               aria-current="page"
+               href="${pageContext.request.contextPath}/About">
+              About
+            </a>
           </li>
 
           <li class="nav-item">
@@ -36,14 +38,6 @@
                  aria-current="page"
                  href="${pageContext.request.contextPath}/Users">Users</a>
             </c:if>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="#">Link</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
           </li>
 
         </ul>

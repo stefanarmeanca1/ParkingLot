@@ -1,11 +1,11 @@
-package org.parkinglot.parkinglot.servlets;
+package org.example.parkingLot.servlets.cars;
 import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import org.parkinglot.parkinglot.common.CarDTO;
-import org.parkinglot.parkinglot.ejb.CarsBean;
+import org.example.parkingLot.common.CarDTO;
+import org.example.parkingLot.ejb.CarsBean;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -28,7 +28,7 @@ public class Cars extends HttpServlet
         request.setAttribute("cars", cars);
 
         request.setAttribute("numberOfFreeParkingSpots",10);
-        request.getRequestDispatcher("/WEB-INF/pages/cars.jsp").forward(request,response);
+        request.getRequestDispatcher("/WEB-INF/pages/cars/cars.jsp").forward(request,response);
     }
 
     @Override

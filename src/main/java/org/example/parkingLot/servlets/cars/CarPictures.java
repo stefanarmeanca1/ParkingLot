@@ -1,11 +1,11 @@
-package org.parkinglot.parkinglot.servlets;
+package org.example.parkingLot.servlets.cars;
 
 import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import org.parkinglot.parkinglot.common.CarPictureDTO;
-import org.parkinglot.parkinglot.ejb.CarsBean;
+import org.example.parkingLot.common.CarPictureDTO;
+import org.example.parkingLot.ejb.CarsBean;
 
 import java.io.IOException;
 
