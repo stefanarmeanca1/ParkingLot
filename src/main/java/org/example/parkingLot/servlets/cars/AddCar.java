@@ -23,16 +23,30 @@ public class AddCar extends HttpServlet
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws
-            ServletException, IOException {
-        List<UserDTO> users = usersBean.findAllUsers();
-        request.setAttribute("users", users);
+            ServletException, IOException
+    {
+        if(carsBean.freeParkingSpots(CarsBean.PARKING_CAPACITY) == 0)
+        {
+            response.sendRedirect(request.getContextPath() + "/Cars");
+            return;
+        }
 
+        List<UserDTO> users = usersBean.findAllUsers();
+
+        request.setAttribute("users", users);
         request.getRequestDispatcher("/WEB-INF/pages/cars/addCar.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
-            ServletException, IOException {
+            ServletException, IOException
+    {
+        if(carsBean.freeParkingSpots(CarsBean.PARKING_CAPACITY) == 0)
+        {
+            response.sendRedirect(request.getContextPath() + "/Cars");
+            return;
+        }
+
         String licensePlate = request.getParameter("license_plate");
         String parkingSpot = request.getParameter("parking_spot");
         Long userId = Long.parseLong(request.getParameter("owner_id"));

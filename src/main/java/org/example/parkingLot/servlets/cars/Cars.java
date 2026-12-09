@@ -27,7 +27,7 @@ public class Cars extends HttpServlet
         List<CarDTO> cars = carsBean.findAllCars();
         request.setAttribute("cars", cars);
 
-        request.setAttribute("numberOfFreeParkingSpots",10);
+        request.setAttribute("freeParkingSpots",carsBean.freeParkingSpots(CarsBean.PARKING_CAPACITY));
         request.getRequestDispatcher("/WEB-INF/pages/cars/cars.jsp").forward(request,response);
     }
 

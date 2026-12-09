@@ -5,14 +5,33 @@
 <t:pageTemplate pageTitle="Cars">
     <h1>Cars</h1>
 
+    <c:if test="${freeParkingSpots == 0}">
+        <div class="alert alert-warning mt-3" role="alert">
+            The parking lot is full!
+        </div>
+    </c:if>
+
     <form method="POST" action="${pageContext.request.contextPath}/Cars">
 
         <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
             <div class="mb-3">
-                <a href="${pageContext.request.contextPath}/AddCar"
-                   class="btn btn-primary">
-                    Add Car
-                </a>
+
+                <c:choose>
+
+                    <c:when test="${freeParkingSpots > 0}">
+                        <a href="${pageContext.request.contextPath}/AddCar"
+                           class="btn btn-primary">
+                            Add Car
+                        </a>
+                    </c:when>
+
+                    <c:otherwise>
+                        <button type="button" class="btn btn-primary" disabled>
+                            Add Car
+                        </button>
+                    </c:otherwise>
+
+                </c:choose>
 
                 <button class="btn btn-danger" type="submit">
                     Delete Cars
@@ -77,7 +96,7 @@
     </form>
 
     <h5 class="mt-4">
-        Free parking spots: ${numberOfFreeParkingSpots}
+        Free parking spots: ${freeParkingSpots}
     </h5>
 
 </t:pageTemplate>

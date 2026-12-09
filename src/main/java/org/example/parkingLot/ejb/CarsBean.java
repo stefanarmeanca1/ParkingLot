@@ -20,11 +20,25 @@ import java.util.logging.Logger;
 public class CarsBean
 {
     private static final Logger LOG = Logger.getLogger(CarsBean.class.getName());
+    public static final int PARKING_CAPACITY = 50;
 
     @PersistenceContext
     EntityManager entitiyManager;
 
-    List<CarDTO> copyCarsToDTO(List<Car> cars) {
+    public Long numberOfCars()
+    {
+        return entitiyManager.createQuery(
+                "SELECT COUNT(c) FROM Car c",
+                Long.class).getSingleResult();
+    }
+
+    public Long freeParkingSpots(int capacity)
+    {
+        return Math.max(0, capacity - numberOfCars());
+    }
+
+    List<CarDTO> copyCarsToDTO(List<Car> cars)
+    {
         List<CarDTO> carDTOs = new ArrayList<>();
 
         for (Car car : cars) {
@@ -39,7 +53,8 @@ public class CarsBean
         return carDTOs;
     }
 
-    public List<CarDTO> findAllCars() {
+    public List<CarDTO> findAllCars()
+    {
         LOG.info("findAllCars");
 
         try
@@ -80,6 +95,9 @@ public class CarsBean
     public void createCar(String licensePlate, String parkingSpot, Long userId)
     {
         LOG.info("createCar");
+
+        if(freeParkingSpots(PARKING_CAPACITY) == 0)
+            throw new IllegalStateException("The parking lot is full");
 
         Car car = new Car();
         car.setLicensePlate(licensePlate);
