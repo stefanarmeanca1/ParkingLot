@@ -4,7 +4,7 @@ import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
-import org.parkinglot.parkinglot.ejb.UserBean;
+import org.parkinglot.parkinglot.ejb.UsersBean;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -13,7 +13,7 @@ import java.util.Arrays;
 public class AddUser extends HttpServlet
 {
     @Inject
-    UserBean usersBeans;
+    UsersBean usersBeans;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws

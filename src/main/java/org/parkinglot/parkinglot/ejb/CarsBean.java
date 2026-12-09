@@ -6,8 +6,10 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 import org.example.parkingLot.entities.Car;
+import org.example.parkingLot.entities.CarPicture;
 import org.example.parkingLot.entities.User;
 import org.parkinglot.parkinglot.common.CarDTO;
+import org.parkinglot.parkinglot.common.CarPictureDTO;
 
 import java.util.Collection;
 import java.util.List;
@@ -128,6 +130,47 @@ public class CarsBean
             Car car = entitiyManager.find(Car.class, carID);
             entitiyManager.remove(car);
         }
+    }
+
+    public void addPictureToCar
+            (Long carID,
+             String fileName,
+             String fileType,
+             byte[] fileContent)
+    {
+        LOG.info("addPhotoToCar");
+
+        CarPicture picture = new CarPicture();
+        picture.setFileName(fileName);
+        picture.setFileType(fileType);
+        picture.setFileContent(fileContent);
+
+        Car car = entitiyManager.find(Car.class, carID);
+        if(car.getPicture() != null)
+            entitiyManager.remove(car.getPicture());
+
+        car.setPicture(picture);
+        picture.setCar(car);
+
+        entitiyManager.persist(picture);
+    }
+
+    public CarPictureDTO findPictureByCarID(Integer carID)
+    {
+        List<CarPicture> pictures = entitiyManager
+                .createQuery("SELECT p FROM CarPicture p where p.car.id = :id", CarPicture.class)
+                .setParameter("id", carID)
+                .getResultList();
+
+        if(pictures.isEmpty())
+            return null;
+
+        CarPicture picture = pictures.get(0);
+
+        return new CarPictureDTO(picture.getId(),
+                                 picture.getFileName(),
+                                 picture.getFileType(),
+                                 picture.getFileContent());
     }
 }
 

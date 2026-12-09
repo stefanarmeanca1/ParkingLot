@@ -20,6 +20,12 @@ public class Car
     @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
 
+    @OneToOne(mappedBy ="car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private CarPicture picture;
+
+    public CarPicture getPicture() { return picture; }
+    public void setPicture(CarPicture picture) { this.picture = picture; }
+
     public User getOwner() { return owner; }
     public void setOwner(User owner) { this.owner = owner; }
 
@@ -32,7 +38,5 @@ public class Car
     public Long getId() {
         return id;
     }
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public void setId(Long id) { this.id = id; }
 }

@@ -7,7 +7,7 @@ import jakarta.servlet.annotation.*;
 import org.parkinglot.parkinglot.common.CarDTO;
 import org.parkinglot.parkinglot.common.UserDTO;
 import org.parkinglot.parkinglot.ejb.CarsBean;
-import org.parkinglot.parkinglot.ejb.UserBean;
+import org.parkinglot.parkinglot.ejb.UsersBean;
 
 import java.io.IOException;
 import java.util.List;
@@ -17,7 +17,7 @@ import java.util.List;
 public class EditCar extends HttpServlet
 {
     @Inject
-    UserBean usersBean;
+    UsersBean usersBean;
 
     @Inject
     CarsBean carsBean;

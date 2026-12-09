@@ -6,10 +6,8 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
-import org.example.parkingLot.entities.Car;
 import org.example.parkingLot.entities.User;
 import org.example.parkingLot.entities.UserGroup;
-import org.parkinglot.parkinglot.common.CarDTO;
 import org.parkinglot.parkinglot.common.UserDTO;
 
 import java.util.ArrayList;
@@ -18,9 +16,9 @@ import java.util.List;
 import java.util.logging.Logger;
 
 @Stateless
-public class UserBean
+public class UsersBean
 {
-    private static final Logger LOG = Logger.getLogger(UserBean.class.getName());
+    private static final Logger LOG = Logger.getLogger(UsersBean.class.getName());
 
     @Inject
     PasswordBean passwordBean;
@@ -95,5 +93,16 @@ public class UserBean
         entitiyManager.persist(newUser);
 
         assignGroupsToUser(username, groups);
+    }
+
+    public Collection<String> findUsernamesByUserIDs(
+            Collection<Long> userIDs)
+    {
+        List<String> usernames =
+                entitiyManager.createQuery("SELECT u.username FROM User u WHERE u.id IN :userIDs", String.class)
+                        .setParameter("userIDs", userIDs)
+                        .getResultList();
+
+        return usernames;
     }
 }

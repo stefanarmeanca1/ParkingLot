@@ -8,25 +8,43 @@
     </h1>
 
     <form method="POST" action="${pageContext.request.contextPath}/Users">
-        <a href="${pageContext.request.contextPath}/AddUser"
-           class="btn btn-primary btn-lg">
-            Add User
-        </a>
+            <a href="${pageContext.request.contextPath}/AddUser"
+               class="btn btn-primary btn-lg">
+                Add User
+            </a>
+
+        <button type="submit" class="btn btn-secondary">
+            Invoice
+        </button>
+
+
+        <div class="container text-center">
+            <u:forEach var="user" items="${users}">
+                <div class="row">
+
+                    <div class="col">
+                        <input type="checkbox" name="user_ids" value="${user.id}" />
+                    </div>
+
+                    <div class="col">
+                            ${user.username}
+                    </div>
+
+                    <div class="col">
+                            ${user.email}
+                    </div>
+
+                </div>
+            </u:forEach>
+        </div>
     </form>
 
-    <div class="container text- center">
-        <u:forEach var="user" items="${users}">
-            <div class="row">
-
-                <div class="col">
-                        ${user.username}
-                </div>
-
-                <div class="col">
-                        ${user.email}
-                </div>
-
-            </div>
+    <u:if test="${not empty invoices}">
+        <h2>Invoices</h2>
+        <u:forEach var="username" items="${invoices}" varStatus="status">
+            ${status.index + 1}. ${username}
+            <br/>
         </u:forEach>
-    </div>
+    </u:if>
+
 </t:pageTemplate>
