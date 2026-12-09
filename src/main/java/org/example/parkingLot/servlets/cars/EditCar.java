@@ -8,6 +8,8 @@ import org.example.parkingLot.common.CarDTO;
 import org.example.parkingLot.common.UserDTO;
 import org.example.parkingLot.ejb.CarsBean;
 import org.example.parkingLot.ejb.UsersBean;
+import jakarta.ejb.EJBException;
+import org.example.parkingLot.ejb.ValidationBean;
 
 import java.io.IOException;
 import java.util.List;
@@ -21,6 +23,9 @@ public class EditCar extends HttpServlet
 
     @Inject
     CarsBean carsBean;
+
+    @Inject
+    ValidationBean validationBean;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws
@@ -37,15 +42,35 @@ public class EditCar extends HttpServlet
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
-            ServletException, IOException
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException
     {
         String licensePlate = request.getParameter("license_plate");
         String parkingSpot = request.getParameter("parking_spot");
         Long userId = Long.parseLong(request.getParameter("owner_id"));
         Long carId = Long.parseLong(request.getParameter("car_id"));
 
-        carsBean.updateCar(carId, licensePlate, parkingSpot, userId);
-        response.sendRedirect(request.getContextPath() + "/Cars");
+        try
+        {
+            carsBean.updateCar(carId, licensePlate, parkingSpot, userId);
+
+            response.sendRedirect(request.getContextPath() + "/Cars");
+        }
+        catch (EJBException ex)
+        {
+            List<String> errors = validationBean.getValidationErrors(ex);
+
+            if (errors.isEmpty())
+                throw ex;
+
+            request.setAttribute("errors", errors);
+            request.setAttribute("car", carsBean.findByID(carId));
+            request.setAttribute("users", usersBean.findAllUsers());
+
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+
+            request.getRequestDispatcher("/WEB-INF/pages/cars/editCar.jsp")
+                    .forward(request, response);
+        }
     }
 }

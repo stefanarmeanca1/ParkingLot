@@ -119,16 +119,10 @@ public class CarsBean
         LOG.info("updateCar");
 
         Car car = entitiyManager.find(Car.class, carId);
+        User user = entitiyManager.find(User.class, userId);
+
         car.setLicensePlate(licensePlate);
         car.setParkingSpot(parkingSpot);
-
-        // remove this car from the old owner
-        User oldUser = car.getOwner();
-        oldUser.getCars().remove(car);
-
-        // add the car to its new owner
-        User user = entitiyManager.find(User.class, userId);
-        user.getCars().add(car);
         car.setOwner(user);
     }
 

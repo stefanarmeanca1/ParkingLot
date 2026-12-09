@@ -1,6 +1,9 @@
 package org.example.parkingLot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "usergroups")
@@ -11,10 +14,14 @@ public class UserGroup
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "username")
+    @NotBlank
+    @Size(max = 50)
+    @Column(name = "username", nullable = false, length = 50)
     private String username;
 
-    @Column(name = "usergroup")
+    @NotBlank
+    @Pattern(regexp = "READ_CARS|WRITE_CARS|READ_USERS|WRITE_USERS")
+    @Column(name = "usergroup", nullable = false, length = 50)
     private String userGroup;
 
     public String getUserGroup() { return userGroup; }

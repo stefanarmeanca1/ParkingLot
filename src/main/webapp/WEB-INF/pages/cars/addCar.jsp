@@ -5,6 +5,16 @@
 <t:pageTemplate pageTitle="Add Car">
     <h1>Add Car</h1>
 
+    <c:if test="${not empty errors}">
+        <div class="alert alert-danger" role="alert">
+            <c:forEach var="error" items="${errors}">
+                <div>
+                    <c:out value="${error}"/>
+                </div>
+            </c:forEach>
+        </div>
+    </c:if>
+
     <form class="needs-validation" novalidate method="POST"
           action="${pageContext.request.contextPath}/AddCar">
 

@@ -1,9 +1,7 @@
 package org.example.parkingLot.entities;
 
 import jakarta.persistence.*;
-
-import java.util.ArrayList;
-import java.util.List;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "cars")
@@ -13,9 +11,17 @@ public class Car
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
+    @NotBlank(message = "Parking spot is required!")
+    @Size(max = 10, message = "Parking Spot can't be over 10 characters!")
+    @Column(nullable = false, length = 10)
     private String parkingSpot;
+
+    @NotBlank(message = "License plate is required!")
+    @Size(max = 15, message = "License plate can't be over 15 characters!")
+    @Column(nullable = false, length = 15)
     private String licensePlate;
 
+    @NotNull(message = "Car must have an owner!")
     @ManyToOne(optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
